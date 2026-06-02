@@ -1,0 +1,708 @@
+/* ========================================
+   DESTINASI POPULER
+   Styling search bar, filter vibe, card wisata,
+   rating, chip booking, dan tombol lihat semua.
+======================================== */
+/* #CONTOH DESTINASI STYLE */
+
+/* ========================================
+   DESTINATION SECTION ANCHOR
+   Offset dan scroll-margin agar klik menu Booking berhenti tepat di section destinasi.
+======================================== */
+.destination-section {
+    padding-top: 38px;
+    scroll-margin-top: 108px;
+}
+
+/* ========================================
+   DESTINATION COMPONENT
+   Mengatur search, filter kategori, card wisata, image overlay, rating, dan tombol booking.
+======================================== */
+.search-filter-form {
+    max-width: 830px;
+    margin: 0 auto 30px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, 0.76);
+    box-shadow: var(--soft-shadow);
+}
+
+/* ========================================
+   DESTINATION COMPONENT
+   Mengatur search, filter kategori, card wisata, image overlay, rating, dan tombol booking.
+======================================== */
+.search-container {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+/* ========================================
+   DESTINATION COMPONENT
+   Mengatur search, filter kategori, card wisata, image overlay, rating, dan tombol booking.
+======================================== */
+.search-input,
+.form-container input,
+.form-container textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--white);
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* ========================================
+   DESTINATION COMPONENT
+   Mengatur search, filter kategori, card wisata, image overlay, rating, dan tombol booking.
+======================================== */
+.search-input {
+    min-height: 48px;
+    padding: 0 18px;
+    border-radius: 999px;
+}
+
+/* ========================================
+   FOCUS STATE
+   Memberikan tanda fokus untuk input atau elemen interaktif agar aksesibilitas tetap baik.
+======================================== */
+.search-input:focus,
+.form-container input:focus,
+.form-container textarea:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 4px rgba(15, 107, 69, 0.1);
+}
+
+/* ========================================
+   BUTTON / CTA COMPONENT
+   Mengatur ukuran, radius, warna, shadow, transisi, dan affordance tombol.
+======================================== */
+.btn-search-submit {
+    min-height: 48px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--green-dark);
+    color: var(--white);
+    cursor: pointer;
+    font-weight: 800;
+}
+
+/* ========================================
+   DESTINATION COMPONENT
+   Mengatur search, filter kategori, card wisata, image overlay, rating, dan tombol booking.
+======================================== */
+.filter-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* ========================================
+   BUTTON / CTA COMPONENT
+   Mengatur ukuran, radius, warna, shadow, transisi, dan affordance tombol.
+======================================== */
+.filter-btn {
+    min-height: 38px;
+    padding: 8px 15px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--green-dark);
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 800;
+    transition: all 0.25s ease;
+}
+
+/* ========================================
+   HOVER EFFECT
+   Memberikan feedback interaktif saat user mengarahkan cursor tanpa mengubah layout.
+======================================== */
+.filter-btn:hover,
+.filter-btn.active {
+    border-color: var(--green);
+    background: var(--green);
+    color: var(--white);
+}
+
+/* ========================================
+   GRID LAYOUT
+   Mengatur susunan kolom agar card dan konten tetap rapi serta mudah dipindai.
+======================================== */
+.card-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* ========================================
+   DESTINATION COMPONENT
+   Mengatur search, filter kategori, card wisata, image overlay, rating, dan tombol booking.
+======================================== */
+.trip-card {
+    position: relative;
+    min-height: 228px;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--green-dark);
+    box-shadow: var(--shadow);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* ========================================
+   HOVER EFFECT
+   Memberikan feedback interaktif saat user mengarahkan cursor tanpa mengubah layout.
+======================================== */
+.trip-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 42px rgba(18, 61, 43, 0.18);
+}
+
+/* ========================================
+   DESTINATION COMPONENT
+   Mengatur search, filter kategori, card wisata, image overlay, rating, dan tombol booking.
+======================================== */
+.card-img {
+    position: absolute;
+    inset: 0;
+}
+
+/* ========================================
+   DESTINATION COMPONENT
+   Mengatur search, filter kategori, card wisata, image overlay, rating, dan tombol booking.
+======================================== */
+.card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.5s ease;
+}
+
+/* ========================================
+   HOVER EFFECT
+   Memberikan feedback interaktif saat user mengarahkan cursor tanpa mengubah layout.
+======================================== */
+.trip-card:hover .card-img img {
+    transform: scale(1.07);
+}
+
+/* ========================================
+   PSEUDO ELEMENT DECORATION
+   Elemen dekoratif tambahan yang dibuat lewat CSS tanpa menambah markup HTML.
+======================================== */
+.card-img::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.02) 24%, rgba(0, 0, 0, 0.78) 100%);
+}
+
+/* ========================================
+   CARD / SHADOW COMPONENT
+   Mengatur card, radius, border, shadow, dan visual depth agar tampilan premium.
+======================================== */
+.card-content {
+    position: relative;
+    z-index: 2;
+    min-height: 228px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    color: var(--white);
+}
+
+/* ========================================
+   DESTINATION COMPONENT
+   Mengatur search, filter kategori, card wisata, image overlay, rating, dan tombol booking.
+======================================== */
+.vibe-tag {
+    margin-bottom: 4px;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.78rem;
+    font-weight: 650;
+}
+
+/* ========================================
+   CARD / SHADOW COMPONENT
+   Mengatur card, radius, border, shadow, dan visual depth agar tampilan premium.
+======================================== */
+.card-content h3 {
+    color: var(--white);
+    font-size: 1.08rem;
+    line-height: 1.25;
+}
+
+/* ========================================
+   CARD / SHADOW COMPONENT
+   Mengatur card, radius, border, shadow, dan visual depth agar tampilan premium.
+======================================== */
+.card-content p {
+    display: none;
+}
+
+/* ========================================
+   CARD / SHADOW COMPONENT
+   Mengatur card, radius, border, shadow, dan visual depth agar tampilan premium.
+======================================== */
+.card-bottom {
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+/* ========================================
+   STAR RATING DISPLAY
+   Warna dan jarak bintang rating pada card wisata.
+======================================== */
+.stars,
+.stars-right {
+    color: #f2c94c;
+    letter-spacing: 0.04em;
+    font-size: 0.88rem;
+}
+
+/* ========================================
+   TESTIMONIAL COMPONENT
+   Mengatur card review, rating bintang, avatar, toggle lihat semua, dan animasi testimoni.
+======================================== */
+.rating-num {
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 0.82rem;
+    font-weight: 800;
+}
+
+/* ========================================
+   EMPTY STATE MESSAGE
+   Pesan fallback saat data destinasi atau testimoni tidak tersedia.
+======================================== */
+.empty-message {
+    grid-column: 1 / -1;
+    padding: 22px;
+    border-radius: var(--radius);
+    background: var(--white);
+    color: var(--muted);
+    text-align: center;
+    box-shadow: var(--soft-shadow);
+}
+
+/* ========================================
+   DESTINATION COMPONENT
+   Mengatur search, filter kategori, card wisata, image overlay, rating, dan tombol booking.
+======================================== */
+.destination-empty-message {
+    display: none;
+    margin-top: 20px;
+}
+
+/* ========================================
+   DESTINATION COMPONENT
+   Mengatur search, filter kategori, card wisata, image overlay, rating, dan tombol booking.
+======================================== */
+.destination-empty-message.is-visible {
+    display: block;
+}
+
+/* ========================================
+   CENTERED ACTION WRAPPER
+   Area tombol tengah seperti lihat semua destinasi atau testimoni.
+======================================== */
+.action-center {
+    margin-top: 30px;
+    text-align: center;
+}
+
+/* ========================================
+   GUIDE / ABOUT COMPONENT
+   Mengatur section tentang, alasan memilih, dekorasi daun, card guide, dan daftar wisata guide.
+======================================== */
+.decor-leaf {
+    position: absolute;
+    z-index: 0;
+    width: 220px;
+    height: 220px;
+    object-fit: contain;
+    opacity: 0.14;
+    pointer-events: none;
+    filter: blur(0.2px);
+}
+
+/* ========================================
+   GUIDE / ABOUT COMPONENT
+   Mengatur section tentang, alasan memilih, dekorasi daun, card guide, dan daftar wisata guide.
+======================================== */
+.decor-leaf-left {
+    left: max(14px, calc((100vw - var(--container)) / 2 - 82px));
+    top: 34px;
+    transform: rotate(-18deg);
+}
+
+/* ========================================
+   GUIDE / ABOUT COMPONENT
+   Mengatur section tentang, alasan memilih, dekorasi daun, card guide, dan daftar wisata guide.
+======================================== */
+.decor-leaf-right {
+    right: max(10px, calc((100vw - var(--container)) / 2 - 76px));
+    bottom: 82px;
+    transform: rotate(24deg) scaleX(-1);
+    opacity: 0.12;
+}
+
+/* ========================================
+   CSS COMPONENT DETAIL
+   Mengatur selector .circle-icon agar tampilan website tetap konsisten.
+======================================== */
+.circle-icon {
+    width: 74px;
+    height: 74px;
+    margin: 0 auto 15px;
+    border: 12px solid var(--white);
+    background: var(--green);
+    color: var(--white);
+    box-shadow: var(--soft-shadow);
+    font-size: 1.45rem;
+}
+
+/* ========================================
+   CSS COMPONENT DETAIL
+   Mengatur selector .promo-banner agar tampilan website tetap konsisten.
+======================================== */
+.promo-banner {
+    min-height: 270px;
+    padding: 46px 58px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 420px;
+    align-items: center;
+    gap: 32px;
+    overflow: hidden;
+    border-radius: 18px;
+    background:
+        radial-gradient(circle at 82% 22%, rgba(255, 255, 255, 0.15), transparent 28%),
+        linear-gradient(135deg, #06452c, #0d673f);
+    box-shadow: var(--shadow);
+}
+
+/* ========================================
+   CSS COMPONENT DETAIL
+   Mengatur selector .promo-info agar tampilan website tetap konsisten.
+======================================== */
+.promo-info {
+    color: var(--white);
+}
+
+/* ========================================
+   CSS COMPONENT DETAIL
+   Mengatur selector .promo-info h2 agar tampilan website tetap konsisten.
+======================================== */
+.promo-info h2 {
+    margin-bottom: 14px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.8rem, 3vw, 2.55rem);
+    font-weight: 800;
+    line-height: 1.18;
+}
+
+/* ========================================
+   CSS COMPONENT DETAIL
+   Mengatur selector .promo-info h2 span agar tampilan website tetap konsisten.
+======================================== */
+.promo-info h2 span {
+    color: #e4c679;
+    font-style: italic;
+    font-weight: 500;
+}
+
+/* ========================================
+   CSS COMPONENT DETAIL
+   Mengatur selector .promo-info p agar tampilan website tetap konsisten.
+======================================== */
+.promo-info p {
+    max-width: 500px;
+    margin-bottom: 24px;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.94rem;
+}
+
+/* ========================================
+   BUTTON / CTA COMPONENT
+   Mengatur ukuran, radius, warna, shadow, transisi, dan affordance tombol.
+======================================== */
+.btn-white {
+    background: var(--white);
+    color: var(--green-dark);
+}
+
+/* ========================================
+   CSS COMPONENT DETAIL
+   Mengatur selector .promo-frame agar tampilan website tetap konsisten.
+======================================== */
+.promo-frame {
+    position: relative;
+    min-height: 215px;
+}
+
+/* ========================================
+   CSS COMPONENT DETAIL
+   Mengatur selector .foto-frame agar tampilan website tetap konsisten.
+======================================== */
+.foto-frame {
+    position: absolute;
+    width: 190px;
+    padding: 9px 9px 26px;
+    border-radius: 8px;
+    background: var(--white);
+    box-shadow: 0 16px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* ========================================
+   CSS COMPONENT DETAIL
+   Mengatur selector .foto-frame img agar tampilan website tetap konsisten.
+======================================== */
+.foto-frame img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 5px;
+}
+
+/* ========================================
+   CSS COMPONENT DETAIL
+   Mengatur selector .frame-1 agar tampilan website tetap konsisten.
+======================================== */
+.frame-1 {
+    left: 45px;
+    top: 2px;
+    z-index: 2;
+    transform: rotate(-6deg);
+}
+
+/* ========================================
+   CSS COMPONENT DETAIL
+   Mengatur selector .frame-2 agar tampilan website tetap konsisten.
+======================================== */
+.frame-2 {
+    right: 35px;
+    top: 22px;
+    transform: rotate(8deg);
+}
+
+/* ========================================
+   BOOKING COMPONENT
+   Mengatur popup booking, form, kalender, status tanggal, ringkasan, dan tombol WhatsApp.
+======================================== */
+.card-booking-chip {
+    margin-left: auto;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    color: var(--white);
+    font-size: 0.72rem;
+    font-weight: 850;
+}
+
+/* ========================================
+   DESTINATION COMPONENT
+   Mengatur search, filter kategori, card wisata, image overlay, rating, dan tombol booking.
+======================================== */
+.destination-filter-toggle,
+.destination-expand-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ========================================
+   DESTINATION COMPONENT
+   Mengatur search, filter kategori, card wisata, image overlay, rating, dan tombol booking.
+======================================== */
+.css-filter-panel {
+    max-width: 830px;
+}
+
+/* ========================================
+   DESTINATION COMPONENT
+   Mengatur search, filter kategori, card wisata, image overlay, rating, dan tombol booking.
+======================================== */
+.css-filter-panel .search-container {
+    margin-bottom: 14px;
+}
+
+/* ========================================
+   BUTTON / CTA COMPONENT
+   Mengatur ukuran, radius, warna, shadow, transisi, dan affordance tombol.
+======================================== */
+.destination-filter-shell .filter-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+}
+
+/* ========================================
+   DESTINATION COMPONENT
+   Mengatur search, filter kategori, card wisata, image overlay, rating, dan tombol booking.
+======================================== */
+#filter-all:checked ~ .css-filter-panel .filter-all-label,
+#filter-hardcore:checked ~ .css-filter-panel .filter-hardcore-label,
+#filter-chill:checked ~ .css-filter-panel .filter-chill-label,
+#filter-golden:checked ~ .css-filter-panel .filter-golden-label {
+    border-color: var(--green);
+    background: var(--green);
+    color: var(--white);
+    box-shadow: 0 12px 26px rgba(15, 107, 69, 0.16);
+}
+
+/* ========================================
+   DESTINATION COMPONENT
+   Mengatur search, filter kategori, card wisata, image overlay, rating, dan tombol booking.
+======================================== */
+.destination-card-grid .trip-card {
+    display: block !important;
+}
+
+/* ========================================
+   DESTINATION COMPONENT
+   Mengatur search, filter kategori, card wisata, image overlay, rating, dan tombol booking.
+======================================== */
+#filter-all:checked ~ #destinationExpand:not(:checked) ~ .destination-card-grid .trip-card:nth-of-type(n+5) {
+    display: none !important;
+}
+
+/* ========================================
+   DESTINATION COMPONENT
+   Mengatur search, filter kategori, card wisata, image overlay, rating, dan tombol booking.
+======================================== */
+#filter-hardcore:checked ~ .destination-card-grid .trip-card:not(.vibe-hardcore),
+#filter-chill:checked ~ .destination-card-grid .trip-card:not(.vibe-chill),
+#filter-golden:checked ~ .destination-card-grid .trip-card:not(.vibe-golden) {
+    display: none !important;
+}
+
+/* ========================================
+   DESTINATION COMPONENT
+   Mengatur search, filter kategori, card wisata, image overlay, rating, dan tombol booking.
+======================================== */
+#filter-hardcore:checked ~ .destination-card-grid .trip-card.vibe-hardcore,
+#filter-chill:checked ~ .destination-card-grid .trip-card.vibe-chill,
+#filter-golden:checked ~ .destination-card-grid .trip-card.vibe-golden,
+#filter-all:checked ~ #destinationExpand:checked ~ .destination-card-grid .trip-card {
+    display: block !important;
+    animation: destinationReveal 0.32s ease both;
+}
+
+/* ========================================
+   DESTINATION COMPONENT
+   Mengatur search, filter kategori, card wisata, image overlay, rating, dan tombol booking.
+======================================== */
+#filter-hardcore:checked ~ .destination-action,
+#filter-chill:checked ~ .destination-action,
+#filter-golden:checked ~ .destination-action {
+    display: none;
+}
+
+/* ========================================
+   DESTINATION COMPONENT
+   Mengatur search, filter kategori, card wisata, image overlay, rating, dan tombol booking.
+======================================== */
+.destination-action .toggle-label-less {
+    display: none;
+}
+
+/* ========================================
+   DESTINATION COMPONENT
+   Mengatur search, filter kategori, card wisata, image overlay, rating, dan tombol booking.
+======================================== */
+#destinationExpand:checked ~ .destination-action .toggle-label-more {
+    display: none;
+}
+
+/* ========================================
+   DESTINATION COMPONENT
+   Mengatur search, filter kategori, card wisata, image overlay, rating, dan tombol booking.
+======================================== */
+#destinationExpand:checked ~ .destination-action .toggle-label-less {
+    display: inline;
+}
+
+/* ========================================
+   BUTTON / CTA COMPONENT
+   Mengatur ukuran, radius, warna, shadow, transisi, dan affordance tombol.
+======================================== */
+.btn-destination-toggle {
+    user-select: none;
+}
+
+/* ========================================
+   ANIMATION KEYFRAMES
+   Mendefinisikan animasi destinationReveal untuk transisi visual yang lebih halus.
+======================================== */
+@keyframes destinationReveal {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   BOOKING COMPONENT
+   Mengatur popup booking, form, kalender, status tanggal, ringkasan, dan tombol WhatsApp.
+======================================== */
+.card-booking-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ========================================
+   DESTINATION COMPONENT
+   Mengatur search, filter kategori, card wisata, image overlay, rating, dan tombol booking.
+======================================== */
+.search-filter-form {
+    margin-bottom: 24px;
+    padding: 16px;
+}
+
+/* ========================================
+   DESTINATION COMPONENT
+   Mengatur search, filter kategori, card wisata, image overlay, rating, dan tombol booking.
+======================================== */
+.filter-container {
+    gap: 9px;
+}
+
+/* ========================================
+   BUTTON / CTA COMPONENT
+   Mengatur ukuran, radius, warna, shadow, transisi, dan affordance tombol.
+======================================== */
+.filter-btn {
+    min-height: 37px;
+    padding: 8px 16px;
+}
+
+/* ========================================
+   DESTINATION COMPONENT
+   Mengatur search, filter kategori, card wisata, image overlay, rating, dan tombol booking.
+======================================== */
+.trip-card,
+.card-content {
+    min-height: 246px;
+}
+
+/* ========================================
+   DESTINATION COMPONENT
+   Mengatur search, filter kategori, card wisata, image overlay, rating, dan tombol booking.
+======================================== */
+.vibe-tag,
+.rating-num {
+    font-size: 0.82rem;
+}
